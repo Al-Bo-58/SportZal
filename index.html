@@ -2133,35 +2133,188 @@
       group: "✅ Курс №1 (Принимаем сейчас)",
       color: "#10b981",
       items: [
-        { name: "Orzax Ocean D3 K2 (жидкий)", note: "В обед с жирной/белковой едой для максимального усвоения" },
-        { name: "GLS Цинка цитрат (90 капс.)", note: "В обед с мясом/рыбой; строго не натощак" },
-        { name: "Турамин Марганец Mn (90 капс.)", note: "В обед вместе с цинком" },
-        { name: "GLS Магния цитрат + B6 (90 капс.)", note: "Вечером за 1–2 ч до сна (разведён с цинком и кальцием)" },
-        { name: "Креатин (5 г/день)", note: "Ежедневно: после зала с завтраком в Пн/Ср/Пт, с завтраком в дни отдыха" },
-        { name: "Протеин (1 порция)", note: "В 06:15 перед залом с бананом; в дни отдыха — только при недоборе белка" },
-        { name: "Cybermass AAKG + BCAA Pro 2:1:1", note: "Перед утренней тренировкой в 06:15" },
-        { name: "Scitec Nutrition Mega HMB", note: "Перед утренней тренировкой (антикатаболизм на дефиците)" },
-        { name: "Cybermass Beta-Alanine (3–4 г)", note: "Перед тренировкой (накопительная силовая выносливость)" }
+        {
+          name: "Orzax Ocean D3 K2 (жидкий)",
+          note: "В обед с жирной/белковой едой для максимального усвоения",
+          info: {
+            purpose: "Витамин D3 и витамин K2 (жидкая форма).",
+            dosage: "В обед во время еды (вместе с жирами из пищи/белкового блюда).",
+            trainingImpact: "Поддерживает гормональный фон, костную ткань, нервно-мышечную передачу и общее восстановление при регулярных силовых нагрузках. K2 помогает направлять кальций в кости, а не в мягкие ткани.",
+            cautions: "Взаимозаменяем с капсулами Bionic D3+K2 и D3 из комплекса Кальций D3 — не суммируем без необходимости."
+          }
+        },
+        {
+          name: "GLS Цинка цитрат (90 капс.)",
+          note: "В обед с мясом/рыбой; строго не натощак",
+          info: {
+            purpose: "Цинк в форме цитрата — мягкая и хорошо усваиваемая форма микроэлемента.",
+            dosage: "1 капсула в обед вместе с белковой пищей (мясо, птица, рыба). Никогда не принимать натощак.",
+            trainingImpact: "Участвует в синтезе белка, иммунной защите и восстановительных процессах после силовых тренировок.",
+            cautions: "Дублирует Nutraxin Zinc и цинк в LeeRoy MEN — пьём только одну форму за курс. Конкурирует за усвоение с кальцием, магнием и марганцем при одновременном приёме."
+          }
+        },
+        {
+          name: "Турамин Марганец Mn (90 капс.)",
+          note: "В обед вместе с цинком",
+          info: {
+            purpose: "Микроэлемент марганец (Mn).",
+            dosage: "1 капсула в обед во время белкового приёма пищи.",
+            trainingImpact: "Участвует в антиоксидантной защите, обмене веществ и формировании соединительной ткани/суставов.",
+            cautions: "Входит в состав LeeRoy MEN — при приёме мультивитаминов отдельную банку марганца не добавляем, чтобы избежать избытка."
+          }
+        },
+        {
+          name: "GLS Магния цитрат + B6 (90 капс.)",
+          note: "Вечером за 1–2 ч до сна (разведён с цинком и кальцием)",
+          info: {
+            purpose: "Цитрат магния в связке с витамином B6.",
+            dosage: "2–4 капсулы по инструкции на банке вечером за 1–2 часа до сна.",
+            trainingImpact: "Снижает нервно-мышечное напряжение, помогает расслаблению мышц после нагрузки и улучшает качество сна и восстановления.",
+            cautions: "Содержит B6 — не сочетаем с другими источниками высоких доз B6, а по окончании банки переходим к следующей форме магния из очереди."
+          }
+        },
+        {
+          name: "Креатин (5 г/день)",
+          note: "Ежедневно: после зала с завтраком в Пн/Ср/Пт, с завтраком в дни отдыха",
+          info: {
+            purpose: "Классическая добавка для энергетического обмена в мышцах (система АТФ—КФ).",
+            dosage: "5 г ежедневно, стабильно каждый день (в тренировочные дни после зала с завтраком, в дни отдыха — с завтраком).",
+            trainingImpact: "Повышает силовую выносливость, помогает дожимать рабочие повторения и поддерживает объём мышц при регулярных тренировках.",
+            cautions: "Главное — регулярность приёма каждый день, а не разовый приём только перед залом."
+          }
+        },
+        {
+          name: "Протеин (1 порция)",
+          note: "В 06:15 перед залом с бананом; в дни отдыха — только при недоборе белка",
+          info: {
+            purpose: "Удобный источник концентрированного белка для закрытия дневной нормы.",
+            dosage: "1 порция в 06:15 перед утренней тренировкой (вместе с бананом); в дни отдыха — при необходимости добрать дневной белок.",
+            trainingImpact: "Обеспечивает аминокислоты для защиты мышц от катаболизма и восстановления мышечных волокон после нагрузки.",
+            cautions: "Не заменяет полноценный рацион целиком, а дополняет его для достижения целевого белка за день."
+          }
+        },
+        {
+          name: "Cybermass AAKG + BCAA Pro 2:1:1",
+          note: "Перед утренней тренировкой в 06:15",
+          info: {
+            purpose: "AAKG (аргинин альфа-кетоглутарат) и аминокислоты BCAA (лейцин, изолейцин, валин 2:1:1).",
+            dosage: "Перед утренней тренировкой в 06:15 вместе с лёгким перекусом/протеином.",
+            trainingImpact: "AAKG поддерживает кровоток и ощущение «пампинга» на тренировке, а BCAA служат дополнительной аминокислотной подпиткой при раннем утреннем старте.",
+            cautions: "При достаточном общем потреблении белка за день BCAA дают лишь дополнительную страховку на утренней сессии."
+          }
+        },
+        {
+          name: "Scitec Nutrition Mega HMB",
+          note: "Перед утренней тренировкой (антикатаболизм на дефиците)",
+          info: {
+            purpose: "Бета-гидрокси-бета-метилбутират (метаболит лейцина, 900 мг на капсулу).",
+            dosage: "Перед тренировкой / с приёмами пищи по схеме на банке.",
+            trainingImpact: "Работает на антикатаболизм — помогает сдерживать распад мышечного белка во время тренировок, особенно на дефиците калорий или ранних сессиях.",
+            cautions: "При использовании добавок с истёкшим сроком годности ориентируйтесь на их внешний вид и запах."
+          }
+        },
+        {
+          name: "Cybermass Beta-Alanine (3–4 г)",
+          note: "Перед тренировкой (накопительная силовая выносливость)",
+          info: {
+            purpose: "Бета-аланин — предшественник карнозина в мышцах.",
+            dosage: "Около 3–4 г в день (например, перед тренировкой).",
+            trainingImpact: "Действует накопительно: буферизует закисление в мышцах и помогает выдерживать высокоповторные/тяжёлые подходы и дожимать лишние повторения.",
+            cautions: "Может вызывать безвредное кратковременное покалывание кожи — это нормальная реакция на бета-аланин."
+          }
+        }
       ]
     },
     {
       group: "⏸ Резерв (Курс №2 и №3 — после окончания первых банок)",
       color: "#f59e0b",
       items: [
-        { name: "LeeRoy MEN Multivitamin & Multimineral", note: "Мультивитамины (содержат цинк, марганец, D3 и группу B) — пить отдельным курсом без моно-банок цинка/марганца" },
-        { name: "Vitamir Магний максимум (+ B2)", note: "Вторая очередь магния (не дублирует B6)" },
-        { name: "Dobromilfit Магний + Калий + B6", note: "Третья очередь магния — после GLS и Vitamir" },
-        { name: "Nutraxin Zinc (сульфат, 15 мг)", note: "Запасная банка цинка — строго после окончания GLS Цинка цитрат" },
-        { name: "GLS Кальций D3 (90 капс.)", note: "Антагонист цинка и магния — пить в перерыве между курсами цинка/марганца" }
+        {
+          name: "LeeRoy MEN Multivitamin & Multimineral",
+          note: "Мультивитамины (содержат цинк, марганец, D3 и группу B) — пить отдельным курсом без моно-банок цинка/марганца",
+          info: {
+            purpose: "Комплекс витаминов и минералов для мужчин с растительными экстрактами.",
+            dosage: "По инструкции на упаковке отдельным курсом, когда не принимаются параллельно моно-добавки с теми же элементами.",
+            trainingImpact: "Поддерживает базовый микронутриентный баланс, энергообмен и восстановление при регулярных тренировках.",
+            cautions: "Уже содержит цинк, марганец, D3 и витамины группы B — не дублируем их отдельными банками в тот же период."
+          }
+        },
+        {
+          name: "Vitamir Магний максимум (+ B2)",
+          note: "Вторая очередь магния (не дублирует B6)",
+          info: {
+            purpose: "Магний (300 мг) в сочетании с витамином B2 (рибофлавином).",
+            dosage: "По инструкции на саше/упаковке после завершения текущей банки магния.",
+            trainingImpact: "Поддерживает энергетический обмен, работу нервной системы и расслабление мышц после нагрузок.",
+            cautions: "Идёт следующей очередью после текущего магния, чтобы не смешивать разные формы магния одновременно."
+          }
+        },
+        {
+          name: "Dobromilfit Магний + Калий + B6",
+          note: "Третья очередь магния — после GLS и Vitamir",
+          info: {
+            purpose: "Комплекс магния, калия и витамина B6.",
+            dosage: "По инструкции на упаковке в следующей очереди после предыдущих форм магния.",
+            trainingImpact: "Поддерживает водно-электролитный баланс, работу мышц и восстановление после тренировок.",
+            cautions: "Не пить одновременно с другими банками магния/B6, чтобы избежать лишней нагрузки на ЖКТ и перебора B6."
+          }
+        },
+        {
+          name: "Nutraxin Zinc (сульфат, 15 мг)",
+          note: "Запасная банка цинка — строго после окончания GLS Цинка цитрат",
+          info: {
+            purpose: "Цинк в форме сульфата (15 мг).",
+            dosage: "1 таблетка во время еды (строго не натощак) после окончания текущего цинка.",
+            trainingImpact: "Поддерживает иммунитет, обмен веществ и восстановление после силовых тренировок.",
+            cautions: "Сульфат цинка чаще может раздражать желудок натощак, поэтому принимаем только с едой и не совмещаем с другими банками цинка."
+          }
+        },
+        {
+          name: "GLS Кальций D3 (90 капс.)",
+          note: "Антагонист цинка и магния — пить в перерыве между курсами цинка/марганца",
+          info: {
+            purpose: "Кальций с витамином D3 для поддержки костной ткани.",
+            dosage: "По инструкции на банке в период перерыва по цинку/марганцу или разнесённо по времени с минералами-антагонистами.",
+            trainingImpact: "Важен для прочности костей и сокращения мышц, но при одновременном приёме конкурирует за всасывание с цинком и магнием.",
+            cautions: "Разносим по времени с цинком и магнием и учитываем входящий в состав D3."
+          }
+        }
       ]
     },
     {
       group: "🗑 Не используем / заменить на свежие (просрочка 1–2 года)",
       color: "#ef4444",
       items: [
-        { name: "Старая Омега-3 (1–2 года просрочки)", note: "Риск окисления жиров — заменить на свежую Омегу-3 в обед" },
-        { name: "Bionic Nutrition Vitamin D3 + K2 (капсулы)", note: "Заменён на свежий жидкий Orzax Ocean D3 K2" },
-        { name: "Orzax Ocean B Complex (просрочка 2 года)", note: "Водорастворимые витамины B разрушаются за 2 года" }
+        {
+          name: "Старая Омега-3 (1–2 года просрочки)",
+          note: "Риск окисления жиров — заменить на свежую Омегу-3 в обед",
+          info: {
+            purpose: "Омега-3 полиненасыщенные жирные кислоты.",
+            dosage: "При использовании свежей Омега-3 — в обед вместе с едой.",
+            trainingImpact: "Свежая Омега-3 поддерживает сердечно-сосудистую систему и восстановительные процессы; просроченные жиры не приносят пользы и могут окисляться.",
+            cautions: "Старую банку с просрочкой 1–2 года лучше не использовать и заменить на свежую."
+          }
+        },
+        {
+          name: "Bionic Nutrition Vitamin D3 + K2 (капсулы)",
+          note: "Заменён на свежий жидкий Orzax Ocean D3 K2",
+          info: {
+            purpose: "Капсульный витамин D3 + K2.",
+            dosage: "В актуальном курсе заменён на жидкий Orzax Ocean D3 K2 в обед с едой.",
+            trainingImpact: "Функция та же (поддержка костей и восстановления), но дублирует жидкий Orzax.",
+            cautions: "Не пьём параллельно с жидким Orzax D3+K2."
+          }
+        },
+        {
+          name: "Orzax Ocean B Complex (просрочка 2 года)",
+          note: "Водорастворимые витамины B разрушаются за 2 года",
+          info: {
+            purpose: "Комплекс витаминов группы B.",
+            dosage: "Не используется в текущем курсе из-за длительной просрочки.",
+            trainingImpact: "Витамины группы B участвуют в энергообмене и работе нервной системы, но за долгий срок хранения теряют активность.",
+            cautions: "Лучше заменить на свежий источник при необходимости."
+          }
+        }
       ]
     }
   ];
@@ -2214,16 +2367,31 @@
     `;
 
     if (suppSubTab === "inventory") {
-      SUPPLEMENTS_INVENTORY.forEach(cat => {
+      SUPPLEMENTS_INVENTORY.forEach((cat, cIdx) => {
         html += `
           <div class="chart-card" style="border-left: 3px solid ${cat.color};">
             <div style="font-size:14px; font-weight:700; color:${cat.color}; margin-bottom:10px;">${cat.group}</div>
-            ${cat.items.map(it => `
-              <div style="padding:8px 0; border-bottom:1px solid rgba(51,65,85,0.5);">
-                <div style="font-size:13px; font-weight:700; color:#f3f2f2;">${it.name}</div>
-                <div style="font-size:12px; color:var(--muted); margin-top:2px;">${it.note}</div>
-              </div>
-            `).join("")}
+            ${cat.items.map((it, iIdx) => {
+              const cardId = `supp_info_${cIdx}_${iIdx}`;
+              const info = it.info || {};
+              return `
+                <div style="padding:9px 0; border-bottom:1px solid rgba(51,65,85,0.5);">
+                  <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+                    <div style="flex:1; min-width:0;">
+                      <div style="font-size:13px; font-weight:700; color:#f3f2f2;">${it.name}</div>
+                      <div style="font-size:12px; color:var(--muted); margin-top:2px;">${it.note}</div>
+                    </div>
+                    <button type="button" class="mini-btn" style="flex-shrink:0; border-color:rgba(99,102,241,0.5); color:#c7d2fe;" onclick="const el=document.getElementById('${cardId}'); if(el){ el.style.display = el.style.display === 'none' ? 'block' : 'none'; }">ℹ️ Инфо</button>
+                  </div>
+                  <div id="${cardId}" style="display:none; margin-top:8px; padding:10px; border-radius:9px; background:rgba(15,23,42,0.85); border:1px solid rgba(99,102,241,0.35); font-size:12px; line-height:1.45; color:#e2e8f0;">
+                    ${info.purpose ? `<div style="margin-bottom:5px;"><strong style="color:#a5b4fc;">Назначение:</strong> ${info.purpose}</div>` : ''}
+                    ${info.dosage ? `<div style="margin-bottom:5px;"><strong style="color:#6ee7b7;">Приём / дозировка:</strong> ${info.dosage}</div>` : ''}
+                    ${info.trainingImpact ? `<div style="margin-bottom:5px;"><strong style="color:#fbbf24;">Влияние на тренировки:</strong> ${info.trainingImpact}</div>` : ''}
+                    ${info.cautions ? `<div><strong style="color:#fca5a5;">Нюансы / пересечения:</strong> ${info.cautions}</div>` : ''}
+                  </div>
+                </div>
+              `;
+            }).join("")}
           </div>
         `;
       });
@@ -3436,6 +3604,34 @@
   }
 
 
+
+  function getWorkoutNamesForHistoryDate(dateStr, dayItems, prog) {
+    const names = [];
+    const seen = new Set();
+    (dayItems || []).forEach(it => {
+      const w = (it && it.workout ? String(it.workout).trim() : "");
+      if (w && !seen.has(w.toLowerCase())) {
+        seen.add(w.toLowerCase());
+        names.push(w);
+      }
+    });
+    if (!names.length) {
+      try {
+        const byDateMap = JSON.parse(localStorage.getItem(storageKey("workout_durations_by_date")) || "{}");
+        const entry = byDateMap && byDateMap[dateStr];
+        if (entry) {
+          if (entry.workoutName && !seen.has(String(entry.workoutName).toLowerCase())) {
+            seen.add(String(entry.workoutName).toLowerCase());
+            names.push(String(entry.workoutName));
+          } else if (entry.dayKey && prog && prog[entry.dayKey] && prog[entry.dayKey].name) {
+            names.push(prog[entry.dayKey].name);
+          }
+        }
+      } catch (e) {}
+    }
+    return names.length ? names.join(" / ") : "Тренировка";
+  }
+
   function getDurationTextForHistoryDate(dateStr) {
     const todayIso = getTodayISO();
     if (dateStr === todayIso && workoutSessionActive && workoutSessionStartMs) {
@@ -3573,12 +3769,15 @@
         rev.forEach(item => {
           if (item.date !== prevDate) {
             prevDate = item.date;
+            const dayItems = rev.filter(x => x.date === item.date);
             const durLabel = getDurationTextForHistoryDate(item.date);
-            const daySetsCount = rev.filter(x => x.date === item.date).length;
+            const workoutLabel = getWorkoutNamesForHistoryDate(item.date, dayItems, prog);
+            const daySetsCount = dayItems.length;
             html += `
               <div style="margin:14px 0 8px; padding:9px 12px; border-radius:10px; background:linear-gradient(90deg, rgba(16,185,129,0.22), rgba(99,102,241,0.16)); border:1px solid rgba(16,185,129,0.45); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
                 <div>
                   <span style="font-size:13px; font-weight:800; color:#6ee7b7;">📅 ${item.date}</span>
+                  <span style="font-size:12px; font-weight:700; color:#c7d2fe; margin-left:6px;">· ${workoutLabel}</span>
                   <span style="font-size:11px; color:#cbd5e1; margin-left:6px;">(${daySetsCount} подх.)</span>
                 </div>
                 <div style="font-size:12px; font-weight:700; color:#f3f2f2; background:rgba(15,23,42,0.65); padding:3px 9px; border-radius:7px;">
