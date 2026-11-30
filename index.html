@@ -1869,11 +1869,21 @@
     workoutSessionStartMs = null;
     clearInterval(workoutSessionInterval);
 
+    const todayIso = getTodayISO();
     localStorage.setItem(storageKey("last_workout_duration"), JSON.stringify({
-      date: getTodayISO(),
+      date: todayIso,
       dayKey: activeDayKey,
       durationSec: elapsed
     }));
+    try {
+      const byDateMap = JSON.parse(localStorage.getItem(storageKey("workout_durations_by_date")) || "{}");
+      byDateMap[todayIso] = {
+        durationSec: elapsed,
+        dayKey: activeDayKey,
+        workoutName: (getProgram()[activeDayKey] && getProgram()[activeDayKey].name) || ""
+      };
+      localStorage.setItem(storageKey("workout_durations_by_date"), JSON.stringify(byDateMap));
+    } catch (e) {}
 
     render();
     showToast(`Тренировка завершена! Время: ${formatDurationHMS(elapsed)}`);
@@ -1997,6 +2007,278 @@
     statsSubTab = sub;
     currentView = "stats";
     render();
+  }
+
+
+  const SUPPLEMENTS_SCHEDULE = {
+    MON: {
+      dayName: "Понедельник",
+      tag: "Тренировка А в 7:00",
+      morning: [
+        "06:15 (до зала, с бананом): Протеин (1 порция) + AAKG + BCAA + Scitec Mega HMB + Beta-Alanine",
+        "08:30 (после зала, завтрак): Креатин (5 г)"
+      ],
+      lunch: [
+        "Orzax Ocean D3 K2 (жидкий, с жирной/белковой едой)",
+        "GLS Цинка цитрат — 1 капс.",
+        "Турамин Марганец (Mn) — 1 капс.",
+        "Омега-3 (если свежая)"
+      ],
+      evening: [
+        "GLS Магния цитрат + B6 — 2–4 капс. (за 1–2 ч до сна)"
+      ]
+    },
+    TUE: {
+      dayName: "Вторник",
+      tag: "День отдыха",
+      morning: [
+        "С завтраком (творог 5% / яйца / рыба): Креатин (5 г)"
+      ],
+      lunch: [
+        "Orzax Ocean D3 K2 (жидкий, с едой)",
+        "GLS Цинка цитрат — 1 капс.",
+        "Турамин Марганец (Mn) — 1 капс.",
+        "Омега-3 (если свежая)"
+      ],
+      evening: [
+        "GLS Магния цитрат + B6 — 2–4 капс. (за 1–2 ч до сна)"
+      ]
+    },
+    WED: {
+      dayName: "Среда",
+      tag: "Тренировка Б в 7:00",
+      morning: [
+        "06:15 (до зала, с бананом): Протеин (1 порция) + AAKG + BCAA + Scitec Mega HMB + Beta-Alanine",
+        "08:30 (после зала, завтрак): Креатин (5 г)"
+      ],
+      lunch: [
+        "Orzax Ocean D3 K2 (жидкий, с жирной/белковой едой)",
+        "GLS Цинка цитрат — 1 капс.",
+        "Турамин Марганец (Mn) — 1 капс.",
+        "Омега-3 (если свежая)"
+      ],
+      evening: [
+        "GLS Магния цитрат + B6 — 2–4 капс. (за 1–2 ч до сна)"
+      ]
+    },
+    THU: {
+      dayName: "Четверг",
+      tag: "День отдыха",
+      morning: [
+        "С завтраком (творог 5% / яйца / рыба): Креатин (5 г)"
+      ],
+      lunch: [
+        "Orzax Ocean D3 K2 (жидкий, с едой)",
+        "GLS Цинка цитрат — 1 капс.",
+        "Турамин Марганец (Mn) — 1 капс.",
+        "Омега-3 (если свежая)"
+      ],
+      evening: [
+        "GLS Магния цитрат + B6 — 2–4 капс. (за 1–2 ч до сна)"
+      ]
+    },
+    FRI: {
+      dayName: "Пятница",
+      tag: "Тренировка В в 7:00",
+      morning: [
+        "06:15 (до зала, с бананом): Протеин (1 порция) + AAKG + BCAA + Scitec Mega HMB + Beta-Alanine",
+        "08:30 (после зала, завтрак): Креатин (5 г)"
+      ],
+      lunch: [
+        "Orzax Ocean D3 K2 (жидкий, с жирной/белковой едой)",
+        "GLS Цинка цитрат — 1 капс.",
+        "Турамин Марганец (Mn) — 1 капс.",
+        "Омега-3 (если свежая)"
+      ],
+      evening: [
+        "GLS Магния цитрат + B6 — 2–4 капс. (за 1–2 ч до сна)"
+      ]
+    },
+    SAT: {
+      dayName: "Суббота",
+      tag: "День отдыха",
+      morning: [
+        "С завтраком (творог 5% / яйца / рыба): Креатин (5 г)"
+      ],
+      lunch: [
+        "Orzax Ocean D3 K2 (жидкий, с едой)",
+        "GLS Цинка цитрат — 1 капс.",
+        "Турамин Марганец (Mn) — 1 капс.",
+        "Омега-3 (если свежая)"
+      ],
+      evening: [
+        "GLS Магния цитрат + B6 — 2–4 капс. (за 1–2 ч до сна)"
+      ]
+    },
+    SUN: {
+      dayName: "Воскресенье",
+      tag: "День отдыха",
+      morning: [
+        "С завтраком (творог 5% / яйца / рыба): Креатин (5 г)"
+      ],
+      lunch: [
+        "Orzax Ocean D3 K2 (жидкий, с едой)",
+        "GLS Цинка цитрат — 1 капс.",
+        "Турамин Марганец (Mn) — 1 капс.",
+        "Омега-3 (если свежая)"
+      ],
+      evening: [
+        "GLS Магния цитрат + B6 — 2–4 капс. (за 1–2 ч до сна)"
+      ]
+    }
+  };
+
+  const SUPPLEMENTS_INVENTORY = [
+    {
+      group: "✅ Курс №1 (Принимаем сейчас)",
+      color: "#10b981",
+      items: [
+        { name: "Orzax Ocean D3 K2 (жидкий)", note: "В обед с жирной/белковой едой для максимального усвоения" },
+        { name: "GLS Цинка цитрат (90 капс.)", note: "В обед с мясом/рыбой; строго не натощак" },
+        { name: "Турамин Марганец Mn (90 капс.)", note: "В обед вместе с цинком" },
+        { name: "GLS Магния цитрат + B6 (90 капс.)", note: "Вечером за 1–2 ч до сна (разведён с цинком и кальцием)" },
+        { name: "Креатин (5 г/день)", note: "Ежедневно: после зала с завтраком в Пн/Ср/Пт, с завтраком в дни отдыха" },
+        { name: "Протеин (1 порция)", note: "В 06:15 перед залом с бананом; в дни отдыха — только при недоборе белка" },
+        { name: "Cybermass AAKG + BCAA Pro 2:1:1", note: "Перед утренней тренировкой в 06:15" },
+        { name: "Scitec Nutrition Mega HMB", note: "Перед утренней тренировкой (антикатаболизм на дефиците)" },
+        { name: "Cybermass Beta-Alanine (3–4 г)", note: "Перед тренировкой (накопительная силовая выносливость)" }
+      ]
+    },
+    {
+      group: "⏸ Резерв (Курс №2 и №3 — после окончания первых банок)",
+      color: "#f59e0b",
+      items: [
+        { name: "LeeRoy MEN Multivitamin & Multimineral", note: "Мультивитамины (содержат цинк, марганец, D3 и группу B) — пить отдельным курсом без моно-банок цинка/марганца" },
+        { name: "Vitamir Магний максимум (+ B2)", note: "Вторая очередь магния (не дублирует B6)" },
+        { name: "Dobromilfit Магний + Калий + B6", note: "Третья очередь магния — после GLS и Vitamir" },
+        { name: "Nutraxin Zinc (сульфат, 15 мг)", note: "Запасная банка цинка — строго после окончания GLS Цинка цитрат" },
+        { name: "GLS Кальций D3 (90 капс.)", note: "Антагонист цинка и магния — пить в перерыве между курсами цинка/марганца" }
+      ]
+    },
+    {
+      group: "🗑 Не используем / заменить на свежие (просрочка 1–2 года)",
+      color: "#ef4444",
+      items: [
+        { name: "Старая Омега-3 (1–2 года просрочки)", note: "Риск окисления жиров — заменить на свежую Омегу-3 в обед" },
+        { name: "Bionic Nutrition Vitamin D3 + K2 (капсулы)", note: "Заменён на свежий жидкий Orzax Ocean D3 K2" },
+        { name: "Orzax Ocean B Complex (просрочка 2 года)", note: "Водорастворимые витамины B разрушаются за 2 года" }
+      ]
+    }
+  ];
+
+  let suppSelectedDay = "MON";
+  let suppSubTab = "schedule";
+
+  function getTodayWeekdayKey() {
+    const map = ["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"];
+    return map[new Date().getDay()] || "MON";
+  }
+
+  function getSuppCheckedMap() {
+    try {
+      const today = getTodayISO();
+      const raw = JSON.parse(localStorage.getItem(storageKey("supp_checks")) || "{}");
+      return raw[today] || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function toggleSuppCheck(checkId) {
+    const today = getTodayISO();
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem(storageKey("supp_checks")) || "{}"); } catch {}
+    if (!raw[today]) raw[today] = {};
+    raw[today][checkId] = !raw[today][checkId];
+    localStorage.setItem(storageKey("supp_checks"), JSON.stringify(raw));
+    render();
+  }
+
+  function openSupplementsView(dayKey) {
+    suppSelectedDay = dayKey || getTodayWeekdayKey();
+    currentView = "supplements";
+    render();
+  }
+
+  function renderSupplements() {
+    const dayKeys = ["MON", "TUE", "WED", "THU", "FRI", "SAT", "SUN"];
+    const shortLabels = { MON: "Пн", TUE: "Вт", WED: "Ср", THU: "Чт", FRI: "Пт", SAT: "Сб", SUN: "Вс" };
+    const dayData = SUPPLEMENTS_SCHEDULE[suppSelectedDay] || SUPPLEMENTS_SCHEDULE.MON;
+    const checkedMap = getSuppCheckedMap();
+
+    let html = `
+      <div class="stats-mode-tabs">
+        <button class="day-pill ${suppSubTab === 'schedule' ? 'active' : ''}" onclick="suppSubTab = 'schedule'; render();">📅 По дням недели</button>
+        <button class="day-pill ${suppSubTab === 'inventory' ? 'active' : ''}" onclick="suppSubTab = 'inventory'; render();">💊 Весь список (18)</button>
+      </div>
+    `;
+
+    if (suppSubTab === "inventory") {
+      SUPPLEMENTS_INVENTORY.forEach(cat => {
+        html += `
+          <div class="chart-card" style="border-left: 3px solid ${cat.color};">
+            <div style="font-size:14px; font-weight:700; color:${cat.color}; margin-bottom:10px;">${cat.group}</div>
+            ${cat.items.map(it => `
+              <div style="padding:8px 0; border-bottom:1px solid rgba(51,65,85,0.5);">
+                <div style="font-size:13px; font-weight:700; color:#f3f2f2;">${it.name}</div>
+                <div style="font-size:12px; color:var(--muted); margin-top:2px;">${it.note}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      });
+      return html;
+    }
+
+    html += `
+      <div style="display:grid; grid-template-columns:repeat(7, 1fr); gap:4px; margin-bottom:12px;">
+        ${dayKeys.map(k => `
+          <button class="day-pill ${suppSelectedDay === k ? 'active' : ''}" style="padding:8px 2px; text-align:center; font-size:12px;" onclick="suppSelectedDay = '${k}'; render();">
+            ${shortLabels[k]}
+          </button>
+        `).join("")}
+      </div>
+
+      <div class="day-banner">
+        <strong>${dayData.dayName}</strong> · <span style="color:#a5b4fc; font-weight:600;">${dayData.tag}</span><br/>
+        <span style="color:var(--muted); font-size:12px;">Отмечайте принятые добавки на сегодня (${getTodayISO()}):</span>
+      </div>
+    `;
+
+    const blocks = [
+      { key: "morning", title: "🌅 Утро", items: dayData.morning },
+      { key: "lunch", title: "☀️ Обед (с белково-жировой едой)", items: dayData.lunch },
+      { key: "evening", title: "🌙 Вечер (за 1–2 ч до сна)", items: dayData.evening }
+    ];
+
+    blocks.forEach(b => {
+      html += `
+        <div class="chart-card" style="padding:12px 14px; margin-bottom:10px;">
+          <div style="font-size:13px; font-weight:700; color:#a5b4fc; margin-bottom:8px;">${b.title}</div>
+          ${b.items.map((txt, idx) => {
+            const cid = `${suppSelectedDay}_${b.key}_${idx}`;
+            const isChecked = Boolean(checkedMap[cid]);
+            return `
+              <label onclick="toggleSuppCheck('${cid}')" style="display:flex; align-items:flex-start; gap:9px; padding:7px 0; border-bottom:1px solid rgba(51,65,85,0.45); cursor:pointer; font-size:13px; line-height:1.4; color:${isChecked ? 'var(--muted)' : '#f3f2f2'}; text-decoration:${isChecked ? 'line-through' : 'none'};">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} style="margin-top:3px; accent-color:#10b981; width:16px; height:16px; flex-shrink:0;" onclick="event.stopPropagation(); toggleSuppCheck('${cid}')" />
+                <span>${txt}</span>
+              </label>
+            `;
+          }).join("")}
+        </div>
+      `;
+    });
+
+    html += `
+      <div class="chart-card" style="padding:12px 14px; font-size:12px; color:var(--muted); line-height:1.5;">
+        <strong style="color:#f3f2f2;">Важные правила совместимости:</strong><br/>
+        • <strong>Цинк</strong> — строго с белковой едой в обед (натощак вызывает тошноту).<br/>
+        • <strong>Orzax D3+K2</strong> и <strong>Омега-3</strong> — в обед вместе с жирами из еды.<br/>
+        • <strong>Кальций D3</strong>, <strong>Магний</strong> и <strong>Цинк</strong> разнесены по времени, чтобы не блокировать усвоение друг друга.
+      </div>
+    `;
+
+    return html;
   }
 
   function openCoachView(promptKey) {
@@ -3153,6 +3435,30 @@
     `;
   }
 
+
+  function getDurationTextForHistoryDate(dateStr) {
+    const todayIso = getTodayISO();
+    if (dateStr === todayIso && workoutSessionActive && workoutSessionStartMs) {
+      return `идёт: ${formatDurationHMS(Math.floor((Date.now() - workoutSessionStartMs) / 1000))}`;
+    }
+    try {
+      const byDateMap = JSON.parse(localStorage.getItem(storageKey("workout_durations_by_date")) || "{}");
+      if (byDateMap && byDateMap[dateStr] && typeof byDateMap[dateStr].durationSec === "number") {
+        return formatDurationHMS(byDateMap[dateStr].durationSec);
+      }
+    } catch (e) {}
+    if (dateStr === todayIso && workoutSessionFinishedSec > 0) {
+      return formatDurationHMS(workoutSessionFinishedSec);
+    }
+    try {
+      const lastDur = JSON.parse(localStorage.getItem(storageKey("last_workout_duration")) || "null");
+      if (lastDur && lastDur.date === dateStr && typeof lastDur.durationSec === "number") {
+        return formatDurationHMS(lastDur.durationSec);
+      }
+    } catch (e) {}
+    return "не зафиксировано";
+  }
+
   function renderStats(logs, prog) {
     const exCatalogMap = new Map();
     Object.entries(prog).forEach(([dKey, dayObj]) => {
@@ -3263,7 +3569,24 @@
       if (!rev.length) {
         html += `<div class="day-banner">По выбранным фильтрам записей пока нет. Попробуйте выбрать «Все мышцы» или «Все дни».</div>`;
       } else {
+        let prevDate = null;
         rev.forEach(item => {
+          if (item.date !== prevDate) {
+            prevDate = item.date;
+            const durLabel = getDurationTextForHistoryDate(item.date);
+            const daySetsCount = rev.filter(x => x.date === item.date).length;
+            html += `
+              <div style="margin:14px 0 8px; padding:9px 12px; border-radius:10px; background:linear-gradient(90deg, rgba(16,185,129,0.22), rgba(99,102,241,0.16)); border:1px solid rgba(16,185,129,0.45); display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+                <div>
+                  <span style="font-size:13px; font-weight:800; color:#6ee7b7;">📅 ${item.date}</span>
+                  <span style="font-size:11px; color:#cbd5e1; margin-left:6px;">(${daySetsCount} подх.)</span>
+                </div>
+                <div style="font-size:12px; font-weight:700; color:#f3f2f2; background:rgba(15,23,42,0.65); padding:3px 9px; border-radius:7px;">
+                  ⏱ Время: <span style="color:#6ee7b7;">${durLabel}</span>
+                </div>
+              </div>
+            `;
+          }
           html += `
             <div class="hist-item">
               <div>
@@ -3420,6 +3743,14 @@
               </div>
               <span style="font-size:22px;">→</span>
             </button>
+
+            <button class="big-nav-btn" style="background: linear-gradient(135deg, #312e81, #4338ca); border-color: #818cf8;" onclick="openSupplementsView()">
+              <div>
+                <div>💊 Мои БАДы и схема приёма</div>
+                <span class="big-nav-desc">Утро · Обед · Вечер по дням недели и ревизия банок</span>
+              </div>
+              <span style="font-size:22px;">→</span>
+            </button>
           </div>
 
           <div class="home-secondary-row">
@@ -3448,6 +3779,16 @@
         </div>
       `;
       container.innerHTML = `<div class="container">${renderCoach(logs, prog)}</div>`;
+      return;
+    }
+
+    if (currentView === "supplements") {
+      subNav.innerHTML = `
+        <div class="sub-topbar" style="justify-content:center;">
+          <span style="font-size:13px; font-weight:700; color:#a5b4fc;">БАДы и витамины</span>
+        </div>
+      `;
+      container.innerHTML = `<div class="container">${renderSupplements()}</div>`;
       return;
     }
 
